@@ -79,17 +79,18 @@ fn link_swift_bridge(swift_bin_dir: &str) {
             let swift_lib_path =
                 format!("{xcode_path}/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx");
             println!("cargo:rustc-link-search=native={swift_lib_path}");
-            println!("cargo:rustc-link-arg=-Wl,-rpath,{swift_lib_path}");
         }
         Ok(output) => {
             println!(
-                "cargo:warning=`xcode-select -p` exited non-zero (status={:?}); the Swift runtime rpath will not be baked in.",
+                "cargo:warning=`xcode-select -p` exited non-zero (status={:?}). \
+                 The linker will not find the Xcode Swift compatibility libraries.",
                 output.status.code()
             );
         }
         Err(err) => {
             println!(
-                "cargo:warning=`xcode-select` could not be invoked ({err}); the Swift runtime rpath will not be baked in."
+                "cargo:warning=Could not run `xcode-select` ({err}). \
+                 The linker will not find the Xcode Swift compatibility libraries."
             );
         }
     }

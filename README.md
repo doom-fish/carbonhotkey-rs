@@ -168,7 +168,7 @@ The raw Carbon declarations in `carbonhotkey::ffi` are off by default. Enable th
 
 ```toml
 [dependencies]
-carbonhotkey = { version = "0.6", features = ["raw-ffi"] }
+carbonhotkey = { version = "0.7", features = ["raw-ffi"] }
 ```
 
 ## Examples

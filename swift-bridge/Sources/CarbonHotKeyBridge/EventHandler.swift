@@ -110,7 +110,7 @@ final class CarbonHotKeyKeyboardHandler {
     }
 }
 
-private var hotKeyDispatcher: CarbonHotKeyKeyboardHandler?
+private nonisolated(unsafe) var hotKeyDispatcher: CarbonHotKeyKeyboardHandler?
 
 @_cdecl("carbonhotkey_dispatcher_install")
 public func carbonhotkeyDispatcherInstall(_ callback: CarbonHotKeyKeyboardCallback?) -> Int32 {
